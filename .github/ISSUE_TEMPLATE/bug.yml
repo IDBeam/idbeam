@@ -1,0 +1,19 @@
+name: Something does not work
+description: For problems with the PC side or the apps
+body:
+  - type: markdown
+    attributes:
+      value: "Found a security problem? Do not write it here. See SECURITY.md."
+  - type: textarea
+    id: what
+    attributes: { label: "What happened, and what did you expect?" }
+    validations: { required: true }
+  - type: textarea
+    id: check
+    attributes: { label: "Output of: idbeam check" }
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: "Output of: idbeam diagnostics"
+      description: "It leaves out commands, names, addresses and codes. The phone app has Copy diagnostics under Info."
+    validations: { required: true }

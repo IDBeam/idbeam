@@ -1,0 +1,52 @@
+name: Build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable, cache: false }
+      - run: python3 -m py_compile desktop/idbeam_desktop.py
+      - run: |
+          cd linux
+          test -z "$(gofmt -l .)"
+          go vet . && go vet -tags e2e .
+          go test -race .
+      - run: |
+          sh linux/packaging/build-deb.sh amd64
+          sh linux/packaging/build-deb.sh arm64
+      # Install the package on a real system and make sure the service stays up.
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ./linux/dist/idbeam_*_amd64.deb
+          sleep 5
+          sudo journalctl -u idbeam --no-pager
+          systemctl is-active idbeam
+          idbeam status
+          sudo apt-get purge -y idbeam
+          sudo visudo -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: idbeam-deb
+          path: linux/dist/*.deb
+          if-no-files-found: error
+
+  # Real sudo, a real service and simulated phones, one of them running core/.
+  end-to-end:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable, cache: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.14.3" }
+      - run: gradle -p core otpTest
+      - run: |
+          CP=$(gradle -q -p core printTestClasspath)
+          cd linux
+          sudo env "PATH=$PATH" IDBEAM_E2E=1 IDBEAM_CORE_CP="$CP" go test -tags e2e -run E2E -count=1 -timeout 10m -v .

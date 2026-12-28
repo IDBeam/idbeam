@@ -1,0 +1,12 @@
+linux/idbeam
+linux/dist/
+core/build/
+core/.gradle/
+.gradle/
+__pycache__/
+*.pyc
+# Never commit keys. "idbeam team keygen" makes files like these.
+*.key
+*.pem
+*.jks
+*.keystore

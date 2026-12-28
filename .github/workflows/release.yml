@@ -1,0 +1,29 @@
+# Push a tag such as v1.0.0 to build the packages and prepare a draft release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable, cache: false }
+      - name: The tag must match the version in the code
+        run: grep -q "^const version = \"${GITHUB_REF_NAME#v}\"" linux/main.go
+      - run: |
+          cd linux && go vet . && go test . && cd ..
+          sh linux/packaging/build-deb.sh amd64
+          sh linux/packaging/build-deb.sh arm64
+          cd linux/dist && sha256sum *.deb > SHA256SUMS
+      # Lets anyone check that a package came from this code:
+      #   gh attestation verify idbeam_1.0.0_amd64.deb --repo IDBeam/idbeam
+      - uses: actions/attest-build-provenance@v2
+        with: { subject-path: "linux/dist/*.deb" }
+      - run: gh release create "$GITHUB_REF_NAME" --draft --generate-notes linux/dist/*.deb linux/dist/SHA256SUMS
+        env: { GH_TOKEN: "${{ github.token }}" }
