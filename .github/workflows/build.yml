@@ -27,7 +27,9 @@ jobs:
           systemctl is-active idbeam
           idbeam status
           sudo apt-get purge -y idbeam
-          sudo visudo -c
+          # Removing the package must leave nothing of ours in the way of sudo.
+          if sudo grep -rl idbeam /etc/pam.d /etc/sudoers.d; then exit 1; fi
+          sudo true
       - uses: actions/upload-artifact@v4
         with:
           name: idbeam-deb

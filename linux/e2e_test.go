@@ -656,7 +656,8 @@ func TestE2E(t *testing.T) {
 			t.Error("bob had access before")
 		}
 		must(t, binPath, "access", "grant", bob, "10m", "--", "whoami")
-		must(t, "visudo", "-c")
+		// Only our file: the machine may have others that visudo complains about.
+		must(t, "visudo", "-cf", accessPath(bob))
 		yes(terminal(bob, "sudo whoami", true), "granted command")
 		if r := terminal(bob, "sudo id", true); r.code == 0 {
 			t.Error("another command was allowed")

@@ -3,6 +3,6 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
-  - package-ecosystem: gradle
-    directory: /core
-    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ["*"] } # one pull request for all of them
+# Not for core/: its Kotlin version must match the Android apps, so both change by hand.
