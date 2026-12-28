@@ -1,0 +1,36 @@
+[Unit]
+Description=IDBeam: approve sudo from your phone or watch
+After=network.target dbus.service
+# Keep trying, so it recovers by itself once whatever stopped it is fixed.
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/local/bin/idbeam daemon
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=idbeam
+RuntimeDirectoryMode=0755
+StateDirectory=idbeam
+StateDirectoryMode=0700
+UMask=0077
+
+# The main process runs as root to read sudo's command line. It starts a second
+# process, under the idbeam account, for everything that touches the network.
+CapabilityBoundingSet=CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_SETUID CAP_SETGID
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/log
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

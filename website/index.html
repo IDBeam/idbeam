@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>IDBeam</title>
+<meta name="claude:search" content="Website for IDBeam, an app that approves Linux sudo commands, SSH logins and Git commits with a phone's fingerprint. Visitors hold a fingerprint to approve a sample command, scroll through an animated story of one request, watch 100 prompts fold into one, and drag a phone away until the PC locks, and approve a command as two people. Bright blue, teal and white landing page.">
+<meta name="description" content="Approve sudo, SSH logins and Git commits on Linux with your phone's fingerprint.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* The logo leads: ridges you press, a beam that leaves them. Blue field, teal field, white, ink. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--ink:light-dark(#0f182a,#eef3fb);--mute:light-dark(#4a566b,#a9b6ca);--line:light-dark(#d5dce7,#2b3a54);--card:light-dark(#fff,#131d30);--link:light-dark(#1d4ed8,#8fb0ff);--blue:light-dark(#1d4ed8,#173fae);--teal:light-dark(#19bcdc,#0fa3c2);--ok:light-dark(#067a66,#35ddbc);--night:#0f182a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:balance}p{text-wrap:pretty;max-width:62ch}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em}h3{font-size:21px;line-height:1.25;font-weight:700}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}.band{padding-block:clamp(72px,10vw,136px)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}code{overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:14px;border:0;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
+nav a{color:#fff;text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;margin-right:auto}nav svg{width:38px;height:32px}
+#bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#7fe3f5;transform-origin:0;transform:scaleX(0)}
+@media(max-width:720px){nav a:not(.logo):not(.keep){display:none}}
+</style>
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="#top"><svg viewBox="30 35 590 450" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" aria-hidden="true"><use href="#print"/><use href="#waves"/></svg>IDBeam</a><a href="#how">How it works</a><a href="#uses">Uses</a><a href="#away">Walk away</a><a href="#teams">Teams</a><a href="#what-if">What if</a><a class="keep" href="#install">Install</a></div><div id="bar"></div></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="print"><path pathLength="1" d="M54 273V212A156.500 157 0 0 1 367 212V220"/><path pathLength="1" d="M56 324C84 312 94 292 94 262V212A117 117 0 0 1 328 212C328 245 342 264 368 268"/><path pathLength="1" d="M68 367C112 347 132 315 132 272V217A78 78 0 0 1 288 217C288 262 318 290 360 303"/><path pathLength="1" d="M90 404C150 370 171 320 171 262V218A39 39 0 0 1 249 218C249 290 290 342 354 354"/><path pathLength="1" d="M120 435C180 395 210 330 210 220"/><path pathLength="1" d="M162 456C200 420 215 385 229 358C238 340 258 345 268 356C288 376 310 388 336 395"/><path pathLength="1" d="M212 464C235 440 243 420 253 407C264 402 285 420 306 429"/></g>
+<g id="waves"><path d="M410 354C462 300 462 222 410 164"/><path d="M458 398C533 320 533 200 458 118"/><path d="M506 447C625 340 625 180 506 70"/></g></defs></svg>
+
+<style>
+.hero{background:var(--blue);color:#fff;position:relative;overflow:clip}
+.rings{position:absolute;left:78%;top:52%;width:0;height:0}.rings i{position:absolute;border:clamp(16px,2.4vw,34px) solid;border-radius:50%;translate:-50% -50%;width:var(--d);height:var(--d);transform:scale(calc(1 + var(--p,0)*var(--k)))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,72px) clamp(56px,7vw,96px);min-height:min(820px,calc(100svh - 64px))}
+h1{font-size:clamp(40px,5.4vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+.hero p{font-size:19px;margin:20px 0 28px;color:#e6eeff}.hero .btn{background:#fff;color:#1d4ed8}.hero .btn+.btn{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80;margin-left:8px}
+.demo{position:relative;padding-bottom:70px}
+.term{background:#0f182a;color:#dbe6f7;border-radius:16px;box-shadow:0 30px 60px #0a1c5a59;overflow:hidden;margin-right:15%}
+.term header{display:flex;gap:4px;padding:8px;background:#1b2740;overflow-x:auto}
+.term header button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:none;color:#b8c6dd;font-size:15px}.term header button[aria-pressed=true]{background:#0f182a;color:#fff}
+#out{margin:0;padding:18px 20px 60px;min-height:330px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}#out b{color:#5ce0f4;font-weight:600}#out em{color:#5fe3b4;font-style:normal}#out s{color:#ffb1a8;text-decoration:none}
+.phone{width:248px;background:#fff;color:#0f182a;border:9px solid #0a1120;border-radius:38px;padding:26px 18px 16px;box-shadow:0 26px 50px #07153f66;display:flex;flex-direction:column;gap:10px;position:relative}
+.phone::before{content:"";position:absolute;top:9px;left:50%;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#0a1120}
+.phone h3{font-size:19px}.phone .cmd{background:#eef3fb;border-radius:10px;padding:9px 11px;font-size:13px;overflow-wrap:anywhere}.phone small{font-size:13px;line-height:1.4;color:#4a566b}
+.demo .phone{position:absolute;right:0;bottom:0;min-height:408px}
+#finger{align-self:center;width:128px;height:128px;border-radius:50%;border:0;background:#e2f7fb;padding:19px 22px;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:auto}
+#finger svg,.fp{width:100%;height:100%;fill:none;stroke-width:25;stroke-linecap:round;pointer-events:none}.base{stroke:#a9dbe6}.scan{stroke:#1d4ed8;stroke-dasharray:1 1.2;stroke-dashoffset:calc(1.1 - var(--h,0)*1.1)}
+#finger.ok{background:#1d4ed8}#finger.ok .scan{stroke:#fff}#finger.ok .base{stroke:#fff}
+#num{width:100%;height:44px;border:2px solid #1d4ed8;border-radius:10px;padding:0 12px;font-size:17px;background:#fff;color:#0f182a}
+#hint{text-align:center;font-weight:700;color:#0f182a}#deny{border:0;background:none;min-height:44px;color:#a3241c;font-weight:700}
+.fly{position:absolute;right:236px;bottom:150px;width:70px;fill:none;stroke:#7fe3f5;stroke-width:34;stroke-linecap:round;opacity:0;transform:scaleX(-1)}.fly.go{animation:fly .8s ease-in}@keyframes fly{20%{opacity:1}100%{opacity:0;transform:translate(-190px,-130px) scaleX(-1) scale(1.7)}}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.rings{left:80%;top:64%}}
+@media(max-width:560px){.term{margin-right:0}.demo{padding:0}.demo .phone{position:relative;margin:-54px auto 0;width:min(290px,92%)}#out{min-height:250px;font-size:13px}.fly{display:none}.hero .btn{margin-bottom:12px}.hero .btn+.btn{margin-left:0}}
+</style>
+<header class="hero" id="top" data-scene="out"><div class="rings" aria-hidden="true"><i style="--d:560px;--k:.5;color:#2f63ee"></i><i style="--d:920px;--k:.9;color:#19bcdc"></i><i style="--d:1320px;--k:1.3;color:#1740b5"></i></div>
+<div class="wrap"><div><h1>Approve sudo with your fingerprint</h1><p>Your Linux PC asks. Your phone shows the exact command. One touch runs it, with no password to type and no cloud in between.</p><a class="btn" href="#install">Install IDBeam</a> <a class="btn" href="#how">See how it works</a></div>
+<div class="demo"><div class="term"><header id="cmds" role="group" aria-label="Choose a command to try"></header><pre id="out" aria-live="polite"></pre></div>
+<svg class="fly" id="fly" viewBox="390 50 230 420" aria-hidden="true"><use href="#waves"/></svg>
+<div class="phone"><h3 id="ask">Run this as root?</h3><div class="cmd mono" id="pc"></div><small id="meta"></small><input id="num" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Number in terminal" aria-label="Number shown in the terminal" hidden>
+<button id="finger" aria-label="Hold to approve"><svg viewBox="30 35 360 450" aria-hidden="true"><use class="base" href="#print"/><use class="scan" href="#print"/></svg></button><span id="hint">Hold to approve</span><button id="deny">Deny</button></div></div></div></header>
+
+<style>
+.story{height:460vh}.stage{position:sticky;top:64px;height:calc(100svh - 64px);min-height:540px;display:grid;align-items:center;overflow:clip}
+.story .wrap{width:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center}
+.steps{list-style:none;margin:clamp(12px,2.6svh,32px) 0 0;padding:0;display:grid;gap:8px}.steps li{padding:clamp(6px,1.2svh,12px) 0 clamp(6px,1.2svh,12px) 22px;position:relative;color:var(--mute);transition:color .3s}
+.steps li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:3px;background:var(--line)}.steps li::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:3px;background:var(--teal);transform-origin:top;transform:scaleY(var(--f,0))}
+.steps li.on{color:var(--ink)}.steps h3{margin-bottom:4px}
+#scene{width:100%;height:auto;display:block;max-height:74svh;font-family:"JetBrains Mono",monospace}
+@media(max-width:800px){.story .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.stage{align-items:start;padding-top:22px}.steps{margin-top:14px;display:block}.steps li:not(.on){display:none}#scene{max-height:44svh}}
+.still .story,.still .fold{height:auto}.still .stage{position:static;height:auto;padding-block:72px}.still .steps li{display:block!important;color:var(--ink)}
+</style>
+<section class="story" id="how" data-scene="pin"><div class="stage"><div class="wrap"><div><h2>One command, there and back</h2><ol class="steps" id="steps"><li><h3>You type sudo</h3><p>Nothing to learn. Every program that uses sudo works the same way.</p></li><li><h3>Your PC asks your phone</h3><p>Straight over your own network, or over Bluetooth when there is none. No server ever sees it.</p></li><li><h3>Your finger signs it</h3><p>The key lives in your phone's secure hardware. One touch signs one command, and nothing else.</p></li><li><h3>The command runs</h3><p>Your PC checks the signature against exactly what it asked. No answer? sudo asks for your password, as always.</p></li></ol></div>
+<svg id="scene" viewBox="0 0 700 520" role="img" aria-label="A laptop sends a request to a phone, a fingerprint signs it, and the command runs">
+<ellipse cx="350" cy="478" rx="330" ry="22" fill="var(--teal)" opacity=".28"/>
+<g id="lap"><rect x="20" y="96" width="430" height="290" rx="18" fill="#0a1120"/><rect x="34" y="110" width="402" height="262" rx="8" fill="#16233d"/><rect x="34" y="110" width="402" height="30" rx="8" fill="#223353"/><circle cx="52" cy="125" r="5" fill="#19bcdc"/><circle cx="70" cy="125" r="5" fill="#4d6491"/><circle cx="88" cy="125" r="5" fill="#4d6491"/><path d="M0 386H470L496 428Q498 442 480 442H-6Q-22 442-20 428Z" fill="#c9d4e4" transform="translate(18 0) scale(.93 1)"/><path d="M180 386h110l-8 12h-94z" fill="#9dadc5"/><text x="50" y="172" font-size="16" fill="#dbe6f7"><tspan fill="#5ce0f4">$ </tspan><tspan id="typed"></tspan></text><text id="l2" x="50" y="204" font-size="14" fill="#9fb2d1">Approve on your phone.</text><g id="done" font-size="14" fill="#5fe3b4"><text x="50" y="236">Approved with your fingerprint</text><text x="50" y="268" fill="#dbe6f7">Upgrading: 14 packages</text><rect x="50" y="288" width="360" height="12" rx="6" fill="#2b3f66"/><rect id="prog" x="50" y="288" width="0" height="12" rx="6" fill="#19bcdc"/></g></g>
+<g id="ph"><rect x="500" y="66" width="184" height="386" rx="32" fill="#0a1120"/><rect id="scr" x="510" y="76" width="164" height="366" rx="24" fill="#1a2740"/><circle cx="592" cy="92" r="4" fill="#0a1120"/><g id="req"><text x="526" y="132" font-family="Figtree,sans-serif" font-weight="700" font-size="16" fill="#0f182a">Run this as root?</text><rect x="524" y="146" width="136" height="50" rx="8" fill="#eef3fb"/><text x="534" y="167" font-size="12" fill="#0f182a">sudo apt</text><text x="534" y="185" font-size="12" fill="#0f182a">full-upgrade</text><circle id="pad" cx="592" cy="312" r="62" fill="#e2f7fb"/><g transform="translate(546 257) scale(.2)" fill="none" stroke-width="25" stroke-linecap="round"><use href="#print" stroke="#a9dbe6" x="20"/><g id="sig"><use href="#print" class="scan" x="20"/></g></g><text id="lab" x="592" y="408" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="14" fill="#0f182a">Touch to approve</text></g></g>
+<g id="beam" fill="none" stroke-width="30" stroke-linecap="round"><g transform="scale(.26) translate(-480 -260)"><path stroke="#1d4ed8" d="M410 354C462 300 462 222 410 164"/><path stroke="#19bcdc" d="M458 398C533 320 533 200 458 118"/><path stroke="#1d4ed8" d="M506 447C625 340 625 180 506 70"/></g></g></svg></div></div></section>
+
+<style>
+.fold{height:300vh;background:var(--teal);color:#0f182a}.fold .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center}
+.fold p{margin-top:18px;font-size:18px}.big{font-size:clamp(84px,14vw,190px);font-weight:800;line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-bottom:12px}
+#grid{position:relative;aspect-ratio:1;max-height:72svh;width:100%;max-width:560px;margin:auto}#grid i{position:absolute;width:9%;height:9%;border-radius:16%;background:#fff;display:grid;place-items:center;font:600 clamp(8px,.85vw,12px) "JetBrains Mono",monospace;color:#1d4ed8;will-change:transform}
+#one{position:absolute;inset:0;margin:auto;height:fit-content;width:min(320px,86%);background:#fff;border-radius:24px;padding:26px;box-shadow:0 24px 50px #06425059;z-index:2}#one code{display:block;background:#e2f7fb;border-radius:10px;padding:12px;margin:14px 0}#one b{display:grid;place-items:center;height:50px;border-radius:13px;background:#1d4ed8;color:#fff}
+@media(max-width:800px){.fold .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.fold .stage{align-items:start;padding-top:20px}.fold p{font-size:16px;margin-top:10px}#grid{max-width:min(340px,42svh)}#one{padding:16px}.big{font-size:72px;margin:0}}
+</style>
+<section class="fold" id="scripts" data-scene="pin"><div class="stage"><div class="wrap"><div><div class="big" id="count" aria-hidden="true">100</div><h2>A hundred prompts become one</h2><p>Setup scripts call sudo again and again. Allow the whole script once, with its number and your finger, and it stays allowed until it ends or 15 minutes pass. Each command is still logged.</p><p>An allowed script can do anything as root, so allow only the ones you trust.</p></div><div id="grid" aria-hidden="true"><div id="one"><h3>Part of a script</h3><code>bash ./setup.sh</code><b>Allow this whole script</b></div></div></div></div></section>
+
+<style>
+.uses .wrap>p{margin:16px 0 40px}.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,7vw,110px);align-items:center}
+#list{display:grid}#list button{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 24px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:18px 4px;align-items:baseline}#list button:last-child{border-bottom:1px solid var(--line)}
+#list b{font-size:21px}#list span{color:var(--mute);font-size:16px}#list button:hover b,#list [aria-pressed=true] b{color:var(--link)}#list [aria-pressed=true] span{color:var(--ink)}
+#show{transition:rotate .5s,translate .5s;rotate:3deg;min-height:430px;width:270px}#show .go{margin-top:auto;height:48px;border-radius:13px;background:#1d4ed8;color:#fff;font-weight:700;display:grid;place-items:center}#show .fpbox{width:104px;height:104px;align-self:center;border-radius:50%;background:#e2f7fb;padding:16px 19px;margin-top:auto}#show .go{margin-top:0}#show.round{width:270px;min-height:270px;border-radius:50%;padding:46px 40px;text-align:center;justify-content:center;background:#0f182a;color:#fff;border-width:12px}#show.round::before{display:none}#show.round .cmd{background:#22314f;color:#fff}#show.round small{color:#b8c6dd}
+@media(max-width:860px){.pick{grid-template-columns:minmax(0,1fr)}#show{order:-1;margin:auto}#list button{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band uses" id="uses"><div class="wrap"><h2>Every place Linux asks who you are</h2><p>Pick one to see what lands on your phone or watch. The names and commands are examples.</p><div class="pick"><div id="list" role="group" aria-label="Uses"></div><div class="phone" id="show" aria-live="polite"></div></div></div></section>
+
+<style>
+.away{background:var(--night);color:#eef3fb}.away .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 60px;align-items:end}.away p{color:#c3cfe2}
+#room{display:block;width:100%;height:auto;margin-top:36px}#dist{width:100%;height:44px;margin:10px 0 0;accent-color:#19bcdc}.away .read{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700;font-size:20px}.away label{font-weight:500}
+@media(max-width:800px){.away .top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band away" id="away" data-scene="pass"><div class="wrap"><div class="top"><h2>Walk away and the PC locks</h2><p>When your phone leaves Bluetooth range, the screen locks, usually within a minute. It never unlocks by itself: that takes your fingerprint.</p></div>
+<svg id="room" viewBox="0 0 1200 330" role="img" aria-label="A phone moving away from a PC until the PC locks"><g id="arcs" fill="none" stroke="#19bcdc" stroke-width="12" stroke-linecap="round"></g><path d="M0 296H1200" stroke="#33445f" stroke-width="6"/><path d="M40 296V214H330V296M66 214v82M304 214v82" fill="none" stroke="#4b6188" stroke-width="12"/><rect x="92" y="60" width="190" height="124" rx="10" fill="#dce6f5"/><rect id="mon" x="101" y="69" width="172" height="106" rx="5" fill="#1d4ed8"/><path d="M174 184h26v30h-26zM150 208h74v8h-74z" fill="#9dadc5"/><g id="open" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M118 92h70M118 110h110M118 128h84M118 146h54"/></g><g id="shut"><rect x="165" y="113" width="44" height="36" rx="6" fill="#fff"/><path d="M174 113v-10a13 13 0 0 1 26 0v10" fill="none" stroke="#fff" stroke-width="7"/></g>
+<g id="who"><circle cx="0" cy="118" r="25" fill="#f2b98f"/><path d="M-25 114a25 25 0 0 1 50-6c-12-2-20-8-24-14-4 10-14 18-26 20z" fill="#3b2a22"/><path d="M-30 176q0-28 30-28t30 28v54h-60z" fill="#19bcdc"/><path d="M-30 230h60l-2 0-8 64h-14l-6-48-6 48h-14l-10-64z" fill="#dce6f5"/><path d="M24 168l24 26-14 14" fill="none" stroke="#0fa3c2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="188" width="20" height="36" rx="5" fill="#fff" transform="rotate(-14 32 206)"/></g></svg>
+<label for="dist">Drag to move the phone</label><input type="range" id="dist" min="0" max="20" step="0.1" value="1"><div class="read"><span id="metres">1 m away</span><span id="lockd">Unlocked</span></div></div></section>
+
+<style>
+.duo{background:var(--teal);color:#0f182a}.duo .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(24px,6vw,90px);align-items:center}.duo p{margin-top:16px;font-size:18px}.duo ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}.duo li{padding-left:22px;position:relative}.duo li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:#1d4ed8}
+.pair{background:#0f182a;border-radius:26px;padding:clamp(18px,3vw,34px);color:#dbe6f7}.pair pre{margin:0 0 26px;font-size:14px;line-height:1.7;white-space:pre-wrap;min-height:7.2em}.pair pre b{color:#5ce0f4}.pair pre em{color:#5fe3b4;font-style:normal}.pads{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pads button{background:#fff;color:#0f182a;border:0;border-radius:20px;padding:20px 12px;display:grid;justify-items:center;gap:8px;font-weight:700}.pads svg{width:92px;height:104px}.pads small{font-weight:500;color:#4a566b;font-size:14px}.pads .fp{stroke:#a9dbe6;transition:stroke .3s}.pads [aria-pressed=true] .fp{stroke:#1d4ed8}
+@media(max-width:860px){.duo .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band duo" id="teams"><div class="wrap"><div><h2>Some commands deserve two people</h2><p>Your team picks them, such as stopping a production server. You approve and say why. A colleague sees the command and your reason, wherever they are on your VPN, and decides.</p><ul><li>A password can't replace the second person</li><li>One signed set of rules for all your PCs</li><li>sudo for a colleague that ends by itself</li><li>A sealed emergency code that tells everyone when it is used</li></ul></div>
+<div class="pair"><pre class="mono" id="duo" aria-live="polite"></pre><div class="pads" id="pads"><button aria-pressed="false"><svg class="fp" viewBox="30 35 360 450" aria-hidden="true"><use href="#print"/></svg>You<small>Tap to approve</small></button><button aria-pressed="false"><svg class="fp" viewBox="30 35 360 450" aria-hidden="true"><use href="#print"/></svg>Your colleague<small>Tap to approve</small></button></div></div></div></section>
+
+<style>
+.if .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(24px,7vw,110px)}.if .side p{margin-top:16px;color:var(--mute)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:20px 44px 20px 0;font-size:21px;font-weight:700;line-height:1.3;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"";position:absolute;right:8px;top:26px;width:11px;height:11px;border:solid var(--link);border-width:0 4px 4px 0;rotate:45deg;transition:rotate .2s}details[open] summary::after{rotate:225deg}details p{padding:0 0 22px;color:var(--mute)}
+@media(max-width:800px){.if .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band if" id="what-if"><div class="wrap"><div class="side"><h2>What if it goes wrong?</h2><p>A tool that can say yes to root should be plain about its limits.</p></div><div>
+<details open><summary>My phone is lost or stolen</summary><p>A thief needs your fingerprint for each approval, and adding a new fingerprint destroys the keys. Remove the phone on your PC under Devices, and use your password meanwhile.</p></details>
+<details><summary>My phone is off or out of battery</summary><p>sudo falls back to your password after a few seconds. IDBeam adds a way in and never takes the old one away.</p></details>
+<details><summary>I get a request I didn't start</summary><p>Tap "I didn't start this". It is denied, and requests pause for 15 minutes while you look at what is running. Risky commands also need a number that only your terminal shows.</p></details>
+<details><summary>Someone is on my network</summary><p>Phone and PC recognise each other by keys, checked with a six-digit code when you pair. The connection is encrypted with TLS 1.3, and the part that faces the network runs without root.</p></details>
+<details><summary>My PC is already compromised</summary><p>IDBeam can't rescue it. Software with root can do as it likes. The phone keeps its own record of what you approved, which the PC cannot rewrite.</p></details>
+<details><summary>Can I read the code?</summary><p>Everything on the PC is open source under GPL-3.0, and so is the code that pairs, signs and sends on the phone (Apache-2.0). The rest of the phone and watch apps is not. The PC checks every signature itself.</p></details>
+<details><summary>Has anyone reviewed the security?</summary><p>Not yet. IDBeam has had no outside security review, so try it on your own machine first and keep your password at hand.</p></details></div></div></section>
+
+<style>
+.inst{background:var(--blue);color:#fff}.inst ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}.inst li{display:flex;flex-direction:column;gap:12px}.inst p{color:#e6eeff}.inst .box{margin-top:auto;background:#0f182a;border-radius:14px;padding:16px;display:grid;gap:12px;min-height:138px;align-content:space-between}.inst .box button{justify-self:start;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#1d4ed8;font-weight:700}
+.need{margin-top:40px;padding-top:22px;border-top:2px solid #ffffff4d;max-width:none!important}footer{background:var(--night);color:#c3cfe2;padding-block:34px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer b{color:#fff;font-size:20px;margin-right:auto}footer a{color:#fff;padding:10px 0}
+@media(max-width:860px){.inst ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band inst" id="install"><div class="wrap"><h2>Set it up in three commands</h2><ol id="cmdlist"></ol><p class="need">You need Linux with systemd (packages are for Kali, Debian and Ubuntu), an Android 11 phone or newer with a fingerprint reader, and, if you like, a Wear OS 3 watch.</p></div></section>
+<footer><div class="wrap"><b>IDBeam</b><span>Version 1.0, not yet reviewed by outside security experts</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)),ease=t=>t*t*(3-2*t);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;if(still)document.documentElement.classList.add('still');
+
+/* ---- hero: hold the finger ---- */
+const cmds=[
+ {tab:'Update',cmd:'sudo apt update',ask:'Run this as root?',ok:'Hit:1 http.kali.org/kali kali-rolling\nReading package lists... Done\nAll packages are up to date.'},
+ {tab:'Delete files',cmd:'sudo rm -rf /srv/old-site',ask:'Run this as root?',risky:1,ok:'Done.'},
+ {tab:'SSH login',cmd:'ssh deploy@web-1',ask:'SSH login as deploy?',ok:'Welcome to web-1\ndeploy@web-1:~$'}];
+let cur=0,code='',busy=false,held=0,raf=0,holding=false,timer=0;
+$('cmds').innerHTML=cmds.map((c,i)=>`<button data-i="${i}">${c.tab}</button>`).join('');
+function load(i){
+ clearTimeout(timer);cur=i;busy=false;setHold(0);$('finger').className='';$('num').value='';
+ const c=cmds[i];code=c.risky?String(10+Math.floor(Math.random()*90)):'';
+ $('num').hidden=!c.risky;$('ask').textContent=c.ask;$('pc').textContent=c.cmd;$('meta').textContent=c.risky?'This can damage the PC. Approve only if you just typed it.':'On your-pc, as you';
+ $('hint').textContent='Hold to approve';$('deny').textContent='Deny';
+ $('out').innerHTML=`<b>$</b> ${esc(c.cmd)}\n`+(c.risky?`Approve on your phone.\nNumber to enter: <b>${code}</b>\n`:'Approve on your phone or watch.\n')+'(Enter for password)';
+ document.querySelectorAll('#cmds button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+}
+function setHold(v){held=v;$('finger').style.setProperty('--h',v)}
+function finish(html,hint){busy=true;$('out').innerHTML+='\n'+html;$('hint').textContent=hint;$('deny').textContent='Try again'}
+function begin(){
+ if(busy||holding)return;
+ if(cmds[cur].risky&&$('num').value!==code){$('hint').textContent=$('num').value?'That number is wrong':'Enter the number first';$('num').focus({preventScroll:true});return}
+ holding=true;$('hint').textContent='Keep holding';let last=performance.now();
+ const run=t=>{setHold(clamp(held+(holding?1:-2)*(t-last)/900));last=t;
+  if(held>=1){holding=false;$('finger').className='ok';$('fly').classList.remove('go');void $('fly').getBoundingClientRect();$('fly').classList.add('go');finish(`<em>Approved on your phone</em>`,'Approved');timer=setTimeout(()=>{$('out').innerHTML+='\n'+esc(cmds[cur].ok)},still?0:650);return}
+  if(held>0||holding)raf=requestAnimationFrame(run)};
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(run);
+}
+function stop(){if(holding){holding=false;$('hint').textContent='Hold a little longer'}}
+const f=$('finger');f.addEventListener('pointerdown',e=>{f.setPointerCapture(e.pointerId);begin()});['pointerup','pointercancel','blur'].forEach(n=>f.addEventListener(n,stop));f.addEventListener('contextmenu',e=>e.preventDefault());
+f.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)begin()}});f.addEventListener('keyup',stop);
+$('deny').addEventListener('click',()=>{if(busy)load(cur);else{holding=false;finish(`<s>Denied on your phone. Using your password instead.</s>\n[sudo] password for you:`,'Denied')}});
+$('cmds').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)});load(0);
+
+/* ---- scroll story ---- */
+const line='sudo apt full-upgrade',lis=[...$('steps').children];
+function story(p){
+ lis.forEach((l,i)=>{const s=seg(p,i/4,(i+1)/4);l.style.setProperty('--f',s);l.classList.toggle('on',i===Math.min(3,Math.floor(p*4)))});
+ $('typed').textContent=line.slice(0,Math.round(line.length*seg(p,0,.2)));
+ $('l2').style.opacity=seg(p,.21,.25);
+ const go=ease(seg(p,.25,.45)),back=ease(seg(p,.72,.84)),lit=seg(p,.42,.47),b=$('beam');
+ const returning=p>.6,t=returning?1-back:go,x=250+t*342,y=230-Math.sin(t*Math.PI)*150+t*40;
+ b.setAttribute('transform',`translate(${x} ${y}) scale(${returning?-1:1} 1)`);b.style.opacity=returning?(back>0&&back<1?1:0):(go>0&&go<1?1:0);
+ $('scr').setAttribute('fill',lit>.5?'#fff':'#1a2740');$('req').style.opacity=lit;
+ const touch=seg(p,.52,.7);$('sig').style.setProperty('--h',touch);$('pad').setAttribute('r',62+8*Math.sin(touch*Math.PI));$('lab').textContent=touch>=1?'Approved':'Touch to approve';
+ $('ph').setAttribute('transform',`translate(0 ${(1-ease(seg(p,.05,.3)))*40})`);
+ $('done').style.opacity=seg(p,.84,.87);$('prog').setAttribute('width',360*seg(p,.86,.99));
+}
+/* ---- 100 become 1 ---- */
+const tiles=[];for(let i=0;i<100;i++){const t=document.createElement('i');t.textContent='sudo';const x=i%10,y=Math.floor(i/10);t.style.left=x*10.1+'%';t.style.top=y*10.1+'%';$('grid').append(t);tiles.push({t,x,y,d:(Math.hypot(x-4.5,y-4.5)/6.4)})}
+function fold(p){
+ const q=seg(p,.1,.75);let left=0;
+ for(const o of tiles){const k=ease(clamp(q*1.7-(1-o.d)*.7));if(k<.45)left++;o.t.style.transform=`translate(${(4.5-o.x)*112*k}%,${(4.5-o.y)*112*k}%) rotate(${k*(o.x-o.y)*22}deg) scale(${1-.6*k})`;o.t.style.opacity=k>.97?0:1}
+ $('count').textContent=Math.max(1,left);const s=ease(seg(q,.62,.95));$('one').style.opacity=s;$('one').style.transform=`scale(${.7+.3*s})`;
+}
+/* ---- walk away ---- */
+let touched=false;const arcs=[0,1,2,3];$('arcs').innerHTML=arcs.map(i=>`<path d="M${300+i*34} ${76-i*14}q${34+i*8} ${46+i*14} 0 ${92+i*28}"/>`).join('');
+function walk(m){
+ const out=m>12;$('who').setAttribute('transform',`translate(${420+m*36} 0)`);
+ [...$('arcs').children].forEach((a,i)=>a.style.opacity=clamp((12-m)/12*4-i+.4));
+ $('mon').setAttribute('fill',out?'#33445f':'#1d4ed8');$('open').style.opacity=out?0:1;$('shut').style.opacity=out?1:0;
+ $('metres').textContent=Math.round(m)+' m away';$('lockd').textContent=out?'Out of range: locked':'In range: unlocked';
+}
+$('dist').addEventListener('input',e=>{touched=true;walk(+e.target.value)});walk(1);
+
+/* ---- uses ---- */
+const uses=[
+ ['sudo','Any command, shown in full before you say yes.','Run this as root?','sudo systemctl restart nginx','On your-pc, in /home/you','Approve with fingerprint'],
+ ['SSH logins','The private key never leaves your phone.','SSH login as deploy?','ssh deploy@web-1','Signs with this phone\'s SSH key','Approve with fingerprint'],
+ ['Git commits','Signed on your phone, verified on GitHub.','Sign a Git commit?','git commit -S','In ~/projects/site','Approve with fingerprint'],
+ ['Desktop prompts','The password windows programs open, by name.','Give a program admin rights?','Install software: VLC','Approve only if you just caused it','Approve with fingerprint'],
+ ['One-time codes','An authenticator that can send a code to your terminal.','Send a code to your-pc?','idbeam otp github','The code goes to that program only','Send GitHub'],
+ ['AI agents','Claude Code stops and asks before risky commands.','Let Claude Code continue?','git push --force','In ~/projects/site','Approve with fingerprint'],
+ ['Your watch','Routine commands you chose, from your wrist.','your-pc asks','sudo apt update','Routine command','Approve']];
+$('list').innerHTML=uses.map((u,i)=>`<button data-i="${i}"><b>${u[0]}</b><span>${u[1]}</span></button>`).join('');
+function use(i){const u=uses[i],w=i===6,s=$('show');s.classList.toggle('round',w);s.style.rotate=(i%2?-3:3)+'deg';
+ s.innerHTML=`<h3>${u[2]}</h3><div class="cmd mono">${esc(u[3])}</div><small>${u[4]}</small>${w?'':'<div class="fpbox"><svg class="fp" viewBox="30 35 360 450" stroke="#1d4ed8" aria-hidden="true"><use href="#print"/></svg></div>'}<div class="go">${u[5]}</div>`;
+ [...$('list').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;use(+b.dataset.i);const r=$('show').getBoundingClientRect();if(r.bottom<200||r.top>innerHeight-150)$('show').scrollIntoView({block:'center'})});use(0);
+
+/* ---- two people ---- */
+const pads=[...$('pads').children];
+function duo(){const [a,b]=pads.map(p=>p.getAttribute('aria-pressed')==='true');
+ $('duo').innerHTML='<b>$</b> sudo systemctl stop nginx\nThis needs two people (rule "production").\n'+(a&&b?'<em>Approved by two people</em>\nnginx stopped.':a?'You approved. Waiting for a second person: 2 connected in admins.':'First approve on your phone.');
+ pads.forEach((p,i)=>p.querySelector('small').textContent=[a,b][i]?'Approved':i&&!a?'Sees it after you':'Tap to approve')}
+pads.forEach((p,i)=>p.addEventListener('click',()=>{const on=p.getAttribute('aria-pressed')==='true';if(i&&!on&&pads[0].getAttribute('aria-pressed')!=='true')return;p.setAttribute('aria-pressed',!on);if(!i&&on)pads[1].setAttribute('aria-pressed',false);duo()}));duo();
+
+/* ---- install ---- */
+$('cmdlist').innerHTML=[['Install the package','Get the .deb from the project\'s releases on GitHub, then install it. sudo does not change yet.','sudo apt install ./idbeam_*_amd64.deb'],['Pair your phone','Open IDBeam on the phone and type the six digits it shows into your PC.','sudo idbeam pair'],['Turn it on for sudo','From now on sudo asks your phone first. Undo it any time with disable.','sudo idbeam enable']]
+ .map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><div class="box"><code>${s[2]}</code><button data-c="${s[2]}">Copy</button></div></li>`).join('');
+$('cmdlist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(b.previousSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now press Ctrl+C'}setTimeout(()=>b.textContent='Copy',2200)});
+
+/* ---- one scroll loop for everything ---- */
+const hero=$('top'),how=$('how'),scr=$('scripts'),away=$('away');let due=false;
+const pinned=el=>{const r=el.getBoundingClientRect();return clamp((64-r.top)/(r.height-innerHeight+64))};
+function frame(){due=false;const H=innerHeight,d=document.documentElement;
+ $('bar').style.transform=`scaleX(${clamp(scrollY/(d.scrollHeight-H))})`;
+ if(still)return;
+ hero.style.setProperty('--p',clamp(scrollY/H));story(pinned(how));fold(pinned(scr));
+ if(!touched){const r=away.getBoundingClientRect(),m=1+18*seg((H-r.top)/(H+r.height),.38,.72);$('dist').value=m;walk(m)}
+}
+const ask=()=>{if(!due){due=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);if(still){story(1);fold(1)}frame();
+}
+</script></body></html>

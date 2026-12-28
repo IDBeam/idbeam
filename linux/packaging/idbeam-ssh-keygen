@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git signing program: ssh-keygen, with IDBeam as its SSH agent.
+SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/idbeam-ssh.sock" exec ssh-keygen "$@"

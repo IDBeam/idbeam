@@ -1,0 +1,14 @@
+{
+  "port": 47800,
+  "timeout_seconds": 30,
+  "number_match": "sensitive",
+  "script_minutes": 15,
+  "auto_lock": false,
+  "bluetooth": false,
+  "walk_lock": false,
+  "watch_commands": [
+    ["apt", "update"],
+    ["apt-get", "update"],
+    ["dmesg"]
+  ]
+}

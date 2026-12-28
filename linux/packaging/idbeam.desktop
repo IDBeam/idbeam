@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=IDBeam
+Comment=Approve sudo, SSH and more from your phone or watch
+Exec=idbeam-desktop
+Icon=idbeam
+Categories=System;Security;Settings;
+StartupNotify=true

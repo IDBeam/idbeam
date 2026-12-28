@@ -1,0 +1,11 @@
+[Unit]
+Description=IDBeam SSH agent (keys stay on your phone)
+
+[Service]
+ExecStart=/usr/local/bin/idbeam ssh-agent
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 /usr/local/lib/idbeam/idbeam_desktop.py "$@"
