@@ -2,9 +2,10 @@
 
 IDBeam decides who becomes root, so reports about it matter a lot.
 
-**Please do not open a public issue for a security problem.** On GitHub, open the
-Security tab of this repository and choose "Report a vulnerability". Only the
-maintainer sees it.
+**Please do not open a public issue for a security problem.** Use
+[Report a vulnerability](https://github.com/IDBeam/idbeam/security/advisories/new) on GitHub. Only the
+maintainers see it. Without a GitHub account, write to support@idbeam.app and ask for a
+secure way to send the details.
 
 Say what an attacker needs, what they gain, and how to repeat it. The aim is a
 first answer within 7 days. Please allow 90 days for a fix before you publish. You will

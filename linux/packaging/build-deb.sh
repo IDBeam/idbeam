@@ -28,7 +28,8 @@ cat > "$R/DEBIAN/control" <<C
 Package: idbeam
 Version: $VERSION
 Architecture: $ARCH
-Maintainer: Touhid Shaikh <noreply@example.com>
+Maintainer: Touhid Shaikh <support@idbeam.app>
+Homepage: https://www.idbeam.app
 Depends: sudo, adduser, libpam-modules, systemd
 Recommends: python3-pyqt6 | python3-pyside6.qtwidgets, pkexec | policykit-1
 Section: admin

@@ -2,6 +2,8 @@
 
 # IDBeam
 
+[www.idbeam.app](https://www.idbeam.app)
+
 Approve `sudo`, SSH logins and Git commits on Linux with your phone's fingerprint. Approve
 routine commands from your watch, and lock or unlock the PC from either. Teams can require
 a second person for chosen commands.
@@ -26,7 +28,7 @@ The phone and watch apps are not open source. The PC checks every signature itse
 
 ## 1. Install
 
-Download the `.deb` for Kali, Debian or Ubuntu from Releases, then:
+Download the `.deb` for Kali, Debian or Ubuntu from [Releases](https://github.com/IDBeam/idbeam/releases), then:
 
     sudo apt install ./idbeam_*_amd64.deb
 
@@ -218,5 +220,5 @@ Run `idbeam` for the full list. To remove everything: `sudo apt purge idbeam`, o
 
 Copyright (C) 2026 Touhid Shaikh. The PC side is licensed under [GPL-3.0](LICENSE) only, and
 `core/` under [Apache-2.0](core/LICENSE). Companies that need other terms can ask for a
-commercial licence. The name and logo are not covered: see [TRADEMARKS.md](TRADEMARKS.md).
+commercial licence: support@idbeam.app. The name and logo are not covered: see [TRADEMARKS.md](TRADEMARKS.md).
 To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).

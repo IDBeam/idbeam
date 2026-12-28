@@ -1,0 +1,6 @@
+Contact: https://github.com/IDBeam/idbeam/security/advisories/new
+Contact: mailto:support@idbeam.app
+Expires: 2027-12-01T00:00:00Z
+Policy: https://github.com/IDBeam/idbeam/security/policy
+Preferred-Languages: en
+Canonical: https://www.idbeam.app/.well-known/security.txt
