@@ -4,7 +4,7 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
-    plugins { id("org.jetbrains.kotlin.jvm") version "2.0.21" }
+    plugins { id("org.jetbrains.kotlin.jvm") version "2.5.0" }
 }
 dependencyResolutionManagement {
     repositories { mavenCentral() }
