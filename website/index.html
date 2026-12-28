@@ -6,7 +6,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://www.idbeam.app/">
 <meta property="og:title" content="IDBeam"><meta property="og:description" content="Approve sudo, SSH logins and Git commits on Linux with your phone's fingerprint."><meta property="og:url" content="https://www.idbeam.app/"><meta property="og:type" content="website">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+</style>
 <style>
 /* The logo leads: ridges you press, a beam that leaves them. Blue field, teal field, white, ink. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--ink:light-dark(#0f182a,#eef3fb);--mute:light-dark(#4a566b,#a9b6ca);--line:light-dark(#d5dce7,#2b3a54);--card:light-dark(#fff,#131d30);--link:light-dark(#1d4ed8,#8fb0ff);--blue:light-dark(#1d4ed8,#173fae);--teal:light-dark(#19bcdc,#0fa3c2);--ok:light-dark(#067a66,#35ddbc);--night:#0f182a}
@@ -141,7 +144,7 @@ details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px so
 @media(max-width:860px){.inst ol{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band inst" id="install"><div class="wrap"><h2>Set it up in three commands</h2><ol id="cmdlist"></ol><p style="margin-top:36px"><a class="btn" style="background:#fff;color:#1d4ed8" href="https://github.com/IDBeam/idbeam/releases">Download from GitHub</a></p><p class="need">You need Linux with systemd (packages are for Kali, Debian and Ubuntu), an Android 11 phone or newer with a fingerprint reader, and, if you like, a Wear OS 3 watch.</p></div></section>
-<footer><div class="wrap"><b>IDBeam</b><span>Version 1.0, not yet reviewed by outside security experts</span><a href="https://github.com/IDBeam/idbeam">Source code</a><a href="https://github.com/IDBeam/idbeam/security/policy">Report a security problem</a><a href="mailto:support@idbeam.app">support@idbeam.app</a><a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap"><b>IDBeam</b><span>Version 1.0, not yet reviewed by outside security experts</span><a href="https://github.com/IDBeam/idbeam">Source code</a><a href="https://github.com/IDBeam/idbeam/security/policy">Report a security problem</a><a href="support/">Help</a><a href="privacy/">Privacy policy</a><a href="mailto:support@idbeam.app">support@idbeam.app</a><a href="#top">Back to top</a></div></footer>
 
 <script>
 {
@@ -235,7 +238,7 @@ function duo(){const [a,b]=pads.map(p=>p.getAttribute('aria-pressed')==='true');
 pads.forEach((p,i)=>p.addEventListener('click',()=>{const on=p.getAttribute('aria-pressed')==='true';if(i&&!on&&pads[0].getAttribute('aria-pressed')!=='true')return;p.setAttribute('aria-pressed',!on);if(!i&&on)pads[1].setAttribute('aria-pressed',false);duo()}));duo();
 
 /* ---- install ---- */
-$('cmdlist').innerHTML=[['Install the package','Get the .deb from the project\'s releases on GitHub, then install it. sudo does not change yet.','sudo apt install ./idbeam_*_amd64.deb'],['Pair your phone','Open IDBeam on the phone and type the six digits it shows into your PC.','sudo idbeam pair'],['Turn it on for sudo','From now on sudo asks your phone first. Undo it any time with disable.','sudo idbeam enable']]
+$('cmdlist').innerHTML=[['Install the package','Get the .deb from the project\'s releases on GitHub, then install it. sudo does not change yet.','sudo apt install ./idbeam_*_amd64.deb'],['Pair your phone','The Android app is coming to Google Play. Open it and type the six digits it shows into your PC.','sudo idbeam pair'],['Turn it on for sudo','From now on sudo asks your phone first. Undo it any time with disable.','sudo idbeam enable']]
  .map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><div class="box"><code>${s[2]}</code><button data-c="${s[2]}">Copy</button></div></li>`).join('');
 $('cmdlist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(b.previousSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now press Ctrl+C'}setTimeout(()=>b.textContent='Copy',2200)});
 
