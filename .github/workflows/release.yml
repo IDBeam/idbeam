@@ -11,8 +11,8 @@ jobs:
   packages:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with: { go-version: stable, cache: false }
       - name: The tag must match the version in the code
         run: grep -q "^const version = \"${GITHUB_REF_NAME#v}\"" linux/main.go
@@ -23,7 +23,7 @@ jobs:
           cd linux/dist && sha256sum *.deb > SHA256SUMS
       # Lets anyone check that a package came from this code:
       #   gh attestation verify idbeam_1.0.0_amd64.deb --repo IDBeam/idbeam
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@v4
         with: { subject-path: "linux/dist/*.deb" }
       - run: gh release create "$GITHUB_REF_NAME" --draft --generate-notes linux/dist/*.deb linux/dist/SHA256SUMS
         env: { GH_TOKEN: "${{ github.token }}" }

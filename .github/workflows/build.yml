@@ -6,8 +6,8 @@ jobs:
   linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with: { go-version: stable, cache: false }
       - run: python3 -m py_compile desktop/idbeam_desktop.py
       - run: |
@@ -30,7 +30,7 @@ jobs:
           # Removing the package must leave nothing of ours in the way of sudo.
           if sudo grep -rl idbeam /etc/pam.d /etc/sudoers.d; then exit 1; fi
           sudo true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: idbeam-deb
           path: linux/dist/*.deb
@@ -40,12 +40,12 @@ jobs:
   end-to-end:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with: { go-version: stable, cache: false }
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "17" }
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: "8.14.3" }
       - run: gradle -p core otpTest
       - run: |
