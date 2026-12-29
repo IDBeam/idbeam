@@ -12,8 +12,8 @@ kotlin {
 
 dependencies {
     // Android ships org.json itself, so it is only needed to compile and test.
-    compileOnly("org.json:json:20240303")
-    testImplementation("org.json:json:20240303")
+    compileOnly("org.json:json:20261213")
+    testImplementation("org.json:json:20261213")
 }
 
 // For linux/e2e_test.go, which runs this module against the real service.
